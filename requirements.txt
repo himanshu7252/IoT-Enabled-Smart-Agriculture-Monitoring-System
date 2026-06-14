@@ -1,0 +1,15 @@
+# ===== IoT Smart Agriculture Monitoring System =====
+# Install: pip install -r requirements.txt
+
+# Web Dashboard
+flask>=3.0.0
+
+# Optional: ThingSpeak / Blynk cloud integration
+requests>=2.31.0
+
+# Optional: MQTT communication (if using MQTT broker)
+# paho-mqtt>=1.6.1
+
+# Optional: Advanced data analysis
+# pandas>=2.0.0
+# matplotlib>=3.7.0

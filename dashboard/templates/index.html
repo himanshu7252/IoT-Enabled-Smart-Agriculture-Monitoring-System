@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IoT Smart Agriculture Monitoring Dashboard — Real-time sensor data, irrigation control, and crop health alerts.">
+    <title>🌾 Smart Agriculture Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HEADER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <header id="main-header">
+        <div class="header-left">
+            <span class="logo">🌾</span>
+            <div>
+                <h1>Smart Agriculture Monitor</h1>
+                <p class="subtitle">IoT-Enabled Crop Health & Irrigation System</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="status-badge" id="system-status-badge">
+                <span class="status-dot"></span>
+                <span class="status-text">CONNECTING...</span>
+            </div>
+            <div class="reading-counter" id="reading-counter">
+                <span class="counter-label">Readings</span>
+                <span class="counter-value" id="reading-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCENARIO BAR                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="scenario-bar" id="scenario-bar">
+        <span class="scenario-label">Current Scenario:</span>
+        <span class="scenario-name" id="scenario-name">Starting simulation...</span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MAIN CONTENT                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <main>
+        <!-- ── Sensor Cards Grid ── -->
+        <section class="sensor-grid" id="sensor-grid">
+            <!-- Soil Moisture -->
+            <div class="sensor-card" id="card-soil-moisture" data-sensor="soil_moisture">
+                <div class="card-header">
+                    <span class="card-icon">🌱</span>
+                    <span class="card-title">Soil Moisture</span>
+                </div>
+                <div class="card-value">
+                    <span class="value-number" id="val-soil-moisture">--</span>
+                    <span class="value-unit">%</span>
+                </div>
+                <div class="card-gauge">
+                    <div class="gauge-track">
+                        <div class="gauge-fill" id="gauge-soil-moisture" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="card-status" id="status-soil-moisture">Waiting for data...</div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="sensor-card" id="card-temperature" data-sensor="temperature">
+                <div class="card-header">
+                    <span class="card-icon">🌡️</span>
+                    <span class="card-title">Temperature</span>
+                </div>
+                <div class="card-value">
+                    <span class="value-number" id="val-temperature">--</span>
+                    <span class="value-unit">°C</span>
+                </div>
+                <div class="card-gauge">
+                    <div class="gauge-track">
+                        <div class="gauge-fill gauge-temp" id="gauge-temperature" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="card-status" id="status-temperature">Waiting for data...</div>
+            </div>
+
+            <!-- Humidity -->
+            <div class="sensor-card" id="card-humidity" data-sensor="humidity">
+                <div class="card-header">
+                    <span class="card-icon">💨</span>
+                    <span class="card-title">Humidity</span>
+                </div>
+                <div class="card-value">
+                    <span class="value-number" id="val-humidity">--</span>
+                    <span class="value-unit">%</span>
+                </div>
+                <div class="card-gauge">
+                    <div class="gauge-track">
+                        <div class="gauge-fill gauge-humid" id="gauge-humidity" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="card-status" id="status-humidity">Waiting for data...</div>
+            </div>
+
+            <!-- Light Intensity -->
+            <div class="sensor-card" id="card-light" data-sensor="light_intensity">
+                <div class="card-header">
+                    <span class="card-icon">☀️</span>
+                    <span class="card-title">Light Intensity</span>
+                </div>
+                <div class="card-value">
+                    <span class="value-number" id="val-light-intensity">--</span>
+                    <span class="value-unit">lux</span>
+                </div>
+                <div class="card-gauge">
+                    <div class="gauge-track">
+                        <div class="gauge-fill gauge-light" id="gauge-light-intensity" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="card-status" id="status-light-intensity">Waiting for data...</div>
+            </div>
+
+            <!-- Water Level -->
+            <div class="sensor-card" id="card-water-level" data-sensor="water_level">
+                <div class="card-header">
+                    <span class="card-icon">💧</span>
+                    <span class="card-title">Water Level</span>
+                </div>
+                <div class="card-value">
+                    <span class="value-number" id="val-water-level">--</span>
+                    <span class="value-unit">%</span>
+                </div>
+                <div class="card-gauge">
+                    <div class="gauge-track">
+                        <div class="gauge-fill gauge-water" id="gauge-water-level" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="card-status" id="status-water-level">Waiting for data...</div>
+            </div>
+
+            <!-- Pump Status -->
+            <div class="sensor-card pump-card" id="card-pump">
+                <div class="card-header">
+                    <span class="card-icon">⚙️</span>
+                    <span class="card-title">Irrigation Pump</span>
+                </div>
+                <div class="pump-status-display" id="pump-display">
+                    <div class="pump-indicator" id="pump-indicator">
+                        <span class="pump-icon">💧</span>
+                        <span class="pump-text" id="pump-text">OFF</span>
+                    </div>
+                </div>
+                <div class="card-status" id="pump-reason">System starting...</div>
+            </div>
+        </section>
+
+        <!-- ── Charts Section ── -->
+        <section class="charts-section">
+            <div class="chart-container" id="chart-container-main">
+                <div class="chart-header">
+                    <h2>📈 Sensor History</h2>
+                    <div class="chart-legend" id="chart-legend"></div>
+                </div>
+                <canvas id="sensor-chart"></canvas>
+            </div>
+
+            <div class="chart-container" id="chart-container-temp">
+                <div class="chart-header">
+                    <h2>🌡️ Temperature & Humidity</h2>
+                </div>
+                <canvas id="temp-humidity-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- ── Alerts Section ── -->
+        <section class="alerts-section" id="alerts-section">
+            <div class="alerts-header">
+                <h2>🔔 Recent Alerts</h2>
+                <div class="alert-stats" id="alert-stats">
+                    <span class="alert-stat critical" id="stat-critical">0 Critical</span>
+                    <span class="alert-stat warning" id="stat-warning">0 Warning</span>
+                </div>
+            </div>
+            <div class="alerts-list" id="alerts-list">
+                <div class="alert-item info">
+                    <span class="alert-time">--:--:--</span>
+                    <span class="alert-message">Waiting for sensor data...</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer>
+        <p>🌾 IoT Smart Agriculture Monitoring System — Built with Python, Flask & Chart.js</p>
+        <p class="footer-sub">Real-time sensor simulation for smart farming</p>
+    </footer>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
